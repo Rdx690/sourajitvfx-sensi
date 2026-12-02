@@ -113,3 +113,24 @@ $('copy-settings').addEventListener('click',async()=>{const text=makeCopyText();
 document.addEventListener('keydown',event=>{if((event.metaKey||event.ctrlKey)&&event.key.toLowerCase()==='k'){event.preventDefault();search.focus();search.select();}});
 $('year').textContent=String(new Date().getFullYear());
 renderDevice();generateSettings();
+
+// Persisted display theme; dark remains the default visual identity.
+const themeButton = $('theme-toggle');
+const storedTheme = (() => { try { return localStorage.getItem('sensi-theme'); } catch { return null; } })();
+function applyTheme(theme) {
+  const safeTheme = theme === 'light' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = safeTheme;
+  document.documentElement.style.colorScheme = safeTheme;
+  const light = safeTheme === 'light';
+  themeButton.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
+  themeButton.title = light ? 'Switch to dark theme' : 'Switch to light theme';
+  themeButton.querySelector('.theme-icon').textContent = light ? '☾' : '☼';
+  themeButton.querySelector('.theme-text').textContent = light ? 'DARK' : 'LIGHT';
+  document.querySelector('meta[name="theme-color"]').content = light ? '#f4f5ef' : '#10110f';
+}
+applyTheme(storedTheme || 'dark');
+themeButton.addEventListener('click', () => {
+  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  applyTheme(next);
+  try { localStorage.setItem('sensi-theme', next); } catch { /* theme still applies for this visit */ }
+});

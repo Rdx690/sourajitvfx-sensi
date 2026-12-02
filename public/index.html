@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#10110f" />
     <meta name="description" content="Build an editable Free Fire sensitivity starting profile for your phone. Search by model, generate a device-tuned setup, and fine-tune it to your play style." />
     <meta property="og:title" content="SOURAJITVFX SENSI — Device-tuned sensitivity" />
@@ -11,7 +11,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="icon" type="image/svg+xml" href="/brand-mark.svg" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
     <link rel="stylesheet" href="/styles.css" />
     <script src="/app.js" defer></script>
   </head>
@@ -20,10 +21,10 @@
     <div class="ambient ambient-two" aria-hidden="true"></div>
     <header class="topbar">
       <a class="brand" href="#top" aria-label="SOURAJITVFX SENSI home">
-        <span class="brand-mark"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M32 9H18c-5 0-8 3-8 7 0 4 2 6 7 8l10 3c2 .6 3 1.7 3 3.5 0 2.1-1.6 3.5-4.3 3.5H11v5h15c6 0 10-3.8 10-9 0-4-2.4-6.7-7.5-8.3l-9-2.7c-2-.6-3-1.5-3-3 0-1.8 1.4-3 3.8-3H32z"/></svg></span>
+        <span class="brand-mark"><img src="/logo.webp" alt="" /></span>
         <span class="brand-copy"><strong>SOURAJITVFX</strong><small>SENSI LAB <i>v1.0</i></small></span>
       </a>
-      <div class="topbar-right"><span class="live-dot"></span><span class="top-status">PROFILE ENGINE ONLINE</span><span class="top-divider"></span><span class="build-label">BUILT FOR YOUR DEVICE</span></div>
+      <div class="topbar-right"><span class="live-dot"></span><span class="top-status">PROFILE ENGINE ONLINE</span><span class="top-divider"></span><span class="build-label">BUILT FOR YOUR DEVICE</span><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch theme"><span class="theme-icon" aria-hidden="true">☼</span><span class="theme-text">LIGHT</span></button></div>
     </header>
 
     <main id="top" class="layout">
