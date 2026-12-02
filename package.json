@@ -1,0 +1,9 @@
+{
+  "name": "sourajitvfx-sensi",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "pnpm@11.25.0",
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  }
+}

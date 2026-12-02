@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#10110f" />
+    <meta name="description" content="Build an editable Free Fire sensitivity starting profile for your phone. Search by model, generate a device-tuned setup, and fine-tune it to your play style." />
+    <meta property="og:title" content="SOURAJITVFX SENSI — Device-tuned sensitivity" />
+    <meta property="og:description" content="Your phone. Your sensitivity. Generate an editable starting profile for Free Fire, BGMI, or COD Mobile." />
+    <title>SOURAJITVFX SENSI — Device-tuned sensitivity</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/svg+xml" href="/brand-mark.svg" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="SOURAJITVFX SENSI home">
+        <span class="brand-mark"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M32 9H18c-5 0-8 3-8 7 0 4 2 6 7 8l10 3c2 .6 3 1.7 3 3.5 0 2.1-1.6 3.5-4.3 3.5H11v5h15c6 0 10-3.8 10-9 0-4-2.4-6.7-7.5-8.3l-9-2.7c-2-.6-3-1.5-3-3 0-1.8 1.4-3 3.8-3H32z"/></svg></span>
+        <span class="brand-copy"><strong>SOURAJITVFX</strong><small>SENSI LAB <i>v1.0</i></small></span>
+      </a>
+      <div class="topbar-right"><span class="live-dot"></span><span class="top-status">PROFILE ENGINE ONLINE</span><span class="top-divider"></span><span class="build-label">BUILT FOR YOUR DEVICE</span></div>
+    </header>
+
+    <main id="top" class="layout">
+      <aside class="intro-rail">
+        <div class="eyebrow"><span class="eyebrow-line"></span> PERSONAL SENSITIVITY LAB</div>
+        <h1>Your phone.<br /><em>Your</em><br />sensitivity.</h1>
+        <p class="intro-copy">Start with settings tuned to your device class. Then make them yours, one clean adjustment at a time.</p>
+        <div class="rail-rule"></div>
+        <div class="how-title"><span class="step-icon">01</span><span>HOW IT WORKS</span></div>
+        <div class="steps">
+          <div class="step"><span class="step-no">01</span><div><b>Pick your device</b><small>Search your exact phone model.</small></div></div>
+          <div class="step"><span class="step-no">02</span><div><b>Choose your game</b><small>We shape a starting profile.</small></div></div>
+          <div class="step"><span class="step-no">03</span><div><b>Fine-tune & play</b><small>Adjust, copy, test. Repeat.</small></div></div>
+        </div>
+        <div class="rail-note"><span class="note-mark">✳</span><span>Not magic numbers.<br /><b>A smarter place to start.</b></span></div>
+      </aside>
+
+      <section class="workbench" aria-label="Sensitivity generator">
+        <div class="workbench-head">
+          <div><div class="section-index">CONFIGURATION <span> / 01</span></div><h2>Build your setup<span class="lime-dot">.</span></h2></div>
+          <div class="status-pill"><span></span> READY</div>
+        </div>
+
+        <div class="control-card device-card">
+          <div class="card-topline"><label for="device-search" class="field-label"><span class="field-number">A</span> SELECT YOUR DEVICE</label><span class="micro-label">PHONE / MODEL</span></div>
+          <div class="search-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+            <input id="device-search" type="search" autocomplete="off" placeholder="Search iPhone, Galaxy, Redmi…" aria-label="Search phone by name or brand" aria-controls="device-results" aria-expanded="false" />
+            <kbd>⌘ K</kbd>
+            <div id="device-results" class="results-list" role="listbox" aria-label="Matching phones"></div>
+          </div>
+          <div class="selected-device" id="selected-device" aria-live="polite">
+            <div class="phone-glyph" id="phone-glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.4"/><path d="M10 5h4M10.5 18.5h3"/></svg></div>
+            <div class="selected-copy"><small>SELECTED DEVICE</small><strong id="device-name">iPhone 16 Pro</strong></div>
+            <div class="device-spec"><span class="spec-key">DISPLAY</span><strong id="device-refresh">120 <small>Hz</small></strong></div>
+            <div class="device-spec performance"><span class="spec-key">DEVICE TIER</span><strong id="device-tier">FLAGSHIP</strong></div>
+            <button class="change-device" id="change-device" type="button" aria-label="Change selected device">CHANGE <span>↗</span></button>
+          </div>
+          <div id="custom-device-row" class="custom-device-row" hidden><span class="custom-label">NOT ON THE LIST?</span><button id="use-custom" type="button">Use “<span id="custom-query"></span>” anyway <span>↗</span></button></div>
+        </div>
+
+        <div class="profile-row">
+          <div class="control-card game-card">
+            <label for="game-select" class="field-label"><span class="field-number">B</span> SELECT YOUR GAME</label>
+            <div class="select-shell"><span class="game-symbol" aria-hidden="true">◎</span><select id="game-select" aria-label="Select game"><option value="freefire">Garena Free Fire</option><option value="bgmi">BGMI</option><option value="codm">Call of Duty: Mobile</option><option value="universal">Universal FPS baseline</option></select><span class="select-chevron">⌄</span></div>
+          </div>
+          <div class="control-card style-card">
+            <div class="field-label"><span class="field-number">C</span> PLAY STYLE</div>
+            <div class="style-options" role="group" aria-label="Choose play style"><button class="style-option active" data-style="balanced" type="button">BALANCED</button><button class="style-option" data-style="rush" type="button">RUSH</button><button class="style-option" data-style="precision" type="button">PRECISE</button></div>
+          </div>
+        </div>
+
+        <div class="settings-panel">
+          <div class="settings-heading"><div><div class="section-index">YOUR GENERATED PROFILE <span> / 02</span></div><h3 id="profile-title">Free Fire <span>settings</span></h3></div><div class="match-score"><div class="score-ring"><span id="score-value">94</span></div><div><small>DEVICE</small><b>MATCH</b></div></div></div>
+          <div id="settings-list" class="settings-list" aria-live="polite"></div>
+          <div class="settings-actions"><button class="primary-action" id="copy-settings" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>COPY SETTINGS</span><span class="action-arrow">↗</span></button><button class="secondary-action" id="reset-settings" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.6 6.4M3 4v7h7"/></svg> RESET</button></div>
+          <div id="toast" class="toast" role="status" aria-live="polite"></div>
+        </div>
+        <div class="disclaimer"><span>i</span><p><b>Starting point, not a promise.</b> These recommendations use your device’s refresh rate and performance tier as a guide. Every game update, screen protector, touch setting, and personal feel can change what works. Test in training and adjust in small steps.</p></div>
+      </section>
+
+      <aside class="insight-rail">
+        <div class="insight-kicker"><span class="insight-star">✳</span> THE SENSI NOTE</div>
+        <div class="insight-card">
+          <div class="insight-number">01<span> / 03</span></div>
+          <h3>Start smooth.<br />Go <em>up</em> slowly.</h3>
+          <p>If your aim passes the target, lower General by 3–5 points. If it feels stuck, try +3. Change one setting at a time.</p>
+          <div class="insight-visual" aria-hidden="true"><div class="target target-a"></div><div class="target target-b"></div><div class="target target-c"></div><span class="crosshair">+</span><span class="visual-caption">MICRO-ADJUST / REPEAT</span></div>
+        </div>
+        <div class="mini-specs"><div><span>REFRESH RATE</span><b id="rail-refresh">120 HZ</b></div><div><span>PLAY STYLE</span><b id="rail-style">BALANCED</b></div><div><span>PROFILE MODE</span><b>EDITABLE</b></div></div>
+        <div class="tiny-footer"><span class="footer-mark">S.</span><span>MADE FOR PLAYERS<br />NOT ONE-SIZE-FITS-ALL</span><span class="footer-line"></span></div>
+      </aside>
+    </main>
+    <footer class="site-footer"><span>© <span id="year"></span> SOURAJITVFX SENSI</span><span>DEVICE-AWARE RECOMMENDATIONS · TEST & ADJUST</span><a href="#top">BACK TO TOP ↑</a></footer>
+  </body>
+</html>
