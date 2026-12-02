@@ -134,11 +134,3 @@ themeButton.addEventListener('click', () => {
   applyTheme(next);
   try { localStorage.setItem('sensi-theme', next); } catch { /* theme still applies for this visit */ }
 });
-
-window.getSensitivitySnapshot = () => ({
-  deviceName: selectedDevice.display,
-  game: $('game-select').value,
-  gameName: getProfile().name,
-  style: selectedStyle,
-  settings: { ...currentValues }
-});
